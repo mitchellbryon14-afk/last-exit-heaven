@@ -1,0 +1,5 @@
+// keeps the whole game on the phone. A new version is fetched in the background and plays from the next start on
+const NAME = 'last-exit-4ec427f4d5dd', FILES = ["angels.js", "art.js", "cyber.js", "demons.js", "fable.js", "fantasy.js", "future.js", "game.js", "gfx.js", "icon-180.png", "icon-512.png", "idol.js", "index.html", "iphone.js", "maker.js", "manifest.webmanifest", "oldpc.js", "relic.js", "solid.js", "song.js", "song.ogg", "song2.ogg", "song3.ogg", "song4.ogg", "song5.ogg", "song6.ogg"];
+addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(['./', ...FILES].map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(n => n.startsWith('last-exit-') && n !== NAME).map(n => caches.delete(n)))).then(() => clients.claim())));
+addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.open(NAME).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request))); });

@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Last Exit: Heaven</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#160522">
+<meta name="description" content="A pixel game about drifting to the beat, out of hell and all the way up to heaven. Free, for PC, iPhone and Android.">
+<meta property="og:title" content="Last Exit: Heaven"><meta property="og:description" content="Drift to the beat, out of hell and all the way up to heaven. Free, for PC, iPhone and Android."><meta property="og:type" content="website">
+<link rel="icon" href="play/icon-180.png"><link rel="apple-touch-icon" href="play/icon-180.png">
+<style>
+:root{--night:#160522;--deep:#0c0414;--gold:#ffc63c;--cream:#fff3dc;--soft:#c9b6d6;--line:#5b2f86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 ui-rounded,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left))}
+header{text-align:center}
+h1{margin:0;font-size:0}h1 canvas{display:block;margin:0 auto;width:min(520px,88vw);image-rendering:pixelated}
+header p{max-width:34em;margin:18px auto}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.play{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;font-size:22px;text-decoration:none;padding:15px 46px;border-radius:12px;box-shadow:0 5px 0 #b8741a}
+.play:active{transform:translateY(4px);box-shadow:0 1px 0 #b8741a}
+.keys{color:var(--soft);font-size:15px;margin:16px auto 30px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--deep)}
+.road img{aspect-ratio:5/9;object-fit:cover;object-position:50% 0}
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+.get{display:flex;flex-direction:column;background:var(--deep);border:2px solid var(--line);border-radius:12px;padding:20px}
+.get.mine{border-color:var(--gold);order:-1}
+h2{font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--gold)}
+.get p{margin:0 0 16px;flex:1}.get small{display:block;color:var(--soft);font-size:14px;margin-top:10px}
+.get a{display:block;text-align:center;color:var(--gold);font-weight:700;text-decoration:none;border:2px solid var(--gold);border-radius:10px;padding:10px}
+.get.mine a{background:var(--gold);color:var(--deep)}
+a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.more figure{margin:0}.more img{border-radius:12px;border:2px solid var(--line);aspect-ratio:12/7;object-fit:cover;object-position:50% 0}
+figcaption{color:var(--soft);font-size:15px;margin-top:8px;text-align:center}
+footer{color:var(--soft);font-size:15px;text-align:center;margin-top:36px}
+@media(max-width:760px){.gets,.more{grid-template-columns:1fr}}
+@media(max-width:520px){.road{grid-template-columns:1fr}.road img{aspect-ratio:12/7}}
+</style></head><body><main>
+<header><h1>Last Exit: Heaven<canvas id="t" width="130" height="38" aria-hidden="true"></canvas></h1>
+<p>Drift to the beat, out of hell, across the desert and all the way up to heaven. A dancer on your dashboard keeps you company.</p>
+<a class="play" href="play/">Play now</a>
+<p class="keys">Free, right in your browser. On a PC use the left and right arrow keys, on a phone tap left and right.</p></header>
+<div class="road"><img src="pics/hell.png" alt="The road through hell under a red sky" width="960" height="600"><img src="pics/earth.png" alt="A desert highway with cactuses and balloons" width="960" height="600"><img src="pics/heaven.png" alt="A golden road in heaven with angels" width="960" height="600"></div>
+<div class="gets">
+<section class="get" data-for="iphone"><h2>iPhone</h2><p>Open the game in Safari, tap Share, then Add to Home Screen. It gets its own icon and also plays without internet.</p><a href="play/">Open the game</a><small>iPhones and iPads with iOS 16 or newer</small></section>
+<section class="get" data-for="android"><h2>Android</h2><p>Download the app and open the file. Your phone asks once whether your browser may install apps; allow it.</p><a href="download/Last-Exit-Heaven.apk" download>Download the app</a><small>11 MB, Android 8 or newer</small></section>
+<section class="get" data-for="pc"><h2>Windows PC</h2><p>Unzip the download and start Last Exit Heaven. If Windows warns you about an unknown app, choose More info, then Run anyway.</p><a href="download/Last-Exit-Heaven-PC.zip" download>Download for PC</a><small>11 MB, Windows 11</small></section>
+</div>
+<div class="more"><figure><img src="pics/fantasy.png" alt="Goblins riding wolves past giant mushrooms" width="960" height="600" loading="lazy"><figcaption>Fantasy</figcaption></figure><figure><img src="pics/future.png" alt="A neon city road in the future" width="960" height="600" loading="lazy"><figcaption>Future</figcaption></figure><figure><img src="pics/oldpc.png" alt="A road through an old computer desktop" width="960" height="600" loading="lazy"><figcaption>Old PC</figcaption></figure></div>
+<footer>Your scores and your own songs stay on your device. The game sends nothing to anyone.<br>Made by SIXMYNINE</footer>
+</main><script src="play/gfx.js"></script><script>
+{ const c = document.getElementById('t'), x = c.getContext('2d'), W = c.width, H = c.height, i = x.createImageData(W, H), b = new Uint32Array(i.data.buffer); // the name in the letters of the game
+  G.target(b, W, H); G.text('LAST EXIT', W / 2, 2, G.col('#ffd98a'), 1, .5); G.text('HEAVEN', W / 2, 14, G.col('#ffffff'), 3, .5); x.putImageData(i, 0, 0);
+  const u = navigator.userAgent, me = navigator.standalone !== undefined || /iPhone|iPad/.test(u) ? 'iphone' : /Android/.test(u) ? 'android' : /Windows/.test(u) ? 'pc' : ''; for (const s of document.querySelectorAll('.get')) if (s.dataset.for === me) s.classList.add('mine'); }
+</script></body></html>
